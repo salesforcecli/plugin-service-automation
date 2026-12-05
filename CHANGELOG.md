@@ -1,3 +1,9 @@
+## [1.2.4](https://github.com/salesforcecli/plugin-service-automation/compare/1.2.3...1.2.4) (2026-12-05)
+
+### Bug Fixes
+
+- **deps:** bump fast-xml-parser from 5.9.3 to 5.12.1 ([8c086e9](https://github.com/salesforcecli/plugin-service-automation/commit/8c086e9d65ae02f174f99f5a9f760ae8702a2127))
+
 ## [1.2.3](https://github.com/salesforcecli/plugin-service-automation/compare/1.2.2...1.2.3) (2026-11-15)
 
 ### Bug Fixes
