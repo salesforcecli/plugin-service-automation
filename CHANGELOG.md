@@ -1,3 +1,9 @@
+## [1.2.5](https://github.com/salesforcecli/plugin-service-automation/compare/1.2.4...1.2.5) (2026-12-05)
+
+### Bug Fixes
+
+- **deps:** bump ws from 8.21.0 to 8.23.1 ([8c561b6](https://github.com/salesforcecli/plugin-service-automation/commit/8c561b633dff82d3674cd79e003f9b635f711c2a))
+
 ## [1.2.4](https://github.com/salesforcecli/plugin-service-automation/compare/1.2.3...1.2.4) (2026-12-05)
 
 ### Bug Fixes
