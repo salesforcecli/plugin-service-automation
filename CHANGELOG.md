@@ -1,3 +1,9 @@
+## [1.2.6](https://github.com/salesforcecli/plugin-service-automation/compare/1.2.5...1.2.6) (2026-12-05)
+
+### Bug Fixes
+
+- **deps:** bump ajv from 8.17.1 to 8.20.0 ([2a2769b](https://github.com/salesforcecli/plugin-service-automation/commit/2a2769b8323f67f1634dd66bbba2f31a1b7ee20d))
+
 ## [1.2.5](https://github.com/salesforcecli/plugin-service-automation/compare/1.2.4...1.2.5) (2026-12-05)
 
 ### Bug Fixes
