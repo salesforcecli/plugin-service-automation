@@ -1,3 +1,9 @@
+## [1.2.7](https://github.com/salesforcecli/plugin-service-automation/compare/1.2.6...1.2.7) (2026-12-05)
+
+### Bug Fixes
+
+- **deps:** bump cross-spawn from 7.0.6 to 7.1.2 ([bcfc9d1](https://github.com/salesforcecli/plugin-service-automation/commit/bcfc9d1887e6c5abec9f3ddaf8d3a764c4a51e3c))
+
 ## [1.2.6](https://github.com/salesforcecli/plugin-service-automation/compare/1.2.5...1.2.6) (2026-12-05)
 
 ### Bug Fixes
