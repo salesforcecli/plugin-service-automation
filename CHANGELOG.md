@@ -1,3 +1,9 @@
+## [1.2.9](https://github.com/salesforcecli/plugin-service-automation/compare/1.2.8...1.2.9) (2026-12-06)
+
+### Bug Fixes
+
+- **deps:** bump brace-expansion from 1.1.11 to 1.1.22 ([d3bab84](https://github.com/salesforcecli/plugin-service-automation/commit/d3bab84ecbdfc247f84264cd137ccd5a1f848aea))
+
 ## [1.2.8](https://github.com/salesforcecli/plugin-service-automation/compare/1.2.7...1.2.8) (2026-12-06)
 
 ### Bug Fixes
