@@ -1,3 +1,9 @@
+## [1.2.10](https://github.com/salesforcecli/plugin-service-automation/compare/1.2.9...1.2.10) (2026-12-06)
+
+### Bug Fixes
+
+- **deps:** bump websocket-driver from 0.7.5 to 0.8.3 ([d2ec12d](https://github.com/salesforcecli/plugin-service-automation/commit/d2ec12d5ce13a742beb4ac7a3a944d974b8165ef))
+
 ## [1.2.9](https://github.com/salesforcecli/plugin-service-automation/compare/1.2.8...1.2.9) (2026-12-06)
 
 ### Bug Fixes
