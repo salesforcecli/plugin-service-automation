@@ -1,3 +1,9 @@
+## [1.2.8](https://github.com/salesforcecli/plugin-service-automation/compare/1.2.7...1.2.8) (2026-12-06)
+
+### Bug Fixes
+
+- **deps:** bump js-yaml from 3.14.1 to 3.15.2 ([c0dcd7f](https://github.com/salesforcecli/plugin-service-automation/commit/c0dcd7f7c0747cd39a94a246ea62bf12b8f2af6d))
+
 ## [1.2.7](https://github.com/salesforcecli/plugin-service-automation/compare/1.2.6...1.2.7) (2026-12-05)
 
 ### Bug Fixes
