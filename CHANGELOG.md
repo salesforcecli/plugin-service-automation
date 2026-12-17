@@ -1,3 +1,9 @@
+## [1.2.11](https://github.com/salesforcecli/plugin-service-automation/compare/1.2.10...1.2.11) (2026-12-17)
+
+### Bug Fixes
+
+- **deps:** bump semver from 5.7.2 to 5.7.3 ([eae03a9](https://github.com/salesforcecli/plugin-service-automation/commit/eae03a91b520ccef1a8b247ab0c716a3daf323af))
+
 ## [1.2.10](https://github.com/salesforcecli/plugin-service-automation/compare/1.2.9...1.2.10) (2026-12-06)
 
 ### Bug Fixes
