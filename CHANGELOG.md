@@ -1,3 +1,9 @@
+## [1.2.12](https://github.com/salesforcecli/plugin-service-automation/compare/1.2.11...1.2.12) (2026-12-23)
+
+### Bug Fixes
+
+- **deps:** bump http-cache-semantics from 4.1.1 to 4.3.0 ([df22b3d](https://github.com/salesforcecli/plugin-service-automation/commit/df22b3d4ef228d96ef1e36ceea97bd3ab825c921))
+
 ## [1.2.11](https://github.com/salesforcecli/plugin-service-automation/compare/1.2.10...1.2.11) (2026-12-17)
 
 ### Bug Fixes
