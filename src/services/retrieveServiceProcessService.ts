@@ -59,6 +59,51 @@ function filteredServiceProcessData(serviceProcessData: Record<string, unknown>)
   return filtered;
 }
 
+// Workaround: the service-process Connect API HTML-entity-encodes string fields of picklist
+// options in its JSON response (e.g. "optionA & optionB" comes back as "optionA &amp; optionB").
+// Without decoding, the literal "&amp;" is stored as the picklist value on the target org.
+// Remove once the server-side fix ships.
+function decodeXmlEntities(value: string): string {
+  return value
+    .replace(/&#(\d+);/g, (_, code: string) => String.fromCodePoint(Number(code)))
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, code: string) => String.fromCodePoint(parseInt(code, 16)))
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&amp;/g, '&');
+}
+
+function decodePicklistOptionsInSections(serviceProcessData: Record<string, unknown>, logger?: Logger): void {
+  const sections = serviceProcessData.sections;
+  if (!Array.isArray(sections)) return;
+  let decodedCount = 0;
+  for (const section of sections) {
+    const attributes = (section as { attributes?: unknown }).attributes;
+    if (!Array.isArray(attributes)) continue;
+    for (const attribute of attributes) {
+      const picklistOptions = (attribute as { picklistOptions?: unknown }).picklistOptions;
+      if (!Array.isArray(picklistOptions)) continue;
+      for (const option of picklistOptions) {
+        if (!option || typeof option !== 'object') continue;
+        const opt = option as Record<string, unknown>;
+        for (const field of ['displayName', 'name'] as const) {
+          const raw = opt[field];
+          if (typeof raw !== 'string') continue;
+          const decoded = decodeXmlEntities(raw);
+          if (decoded !== raw) {
+            opt[field] = decoded;
+            decodedCount++;
+          }
+        }
+      }
+    }
+  }
+  if (decodedCount > 0) {
+    logger?.debug(`Decoded ${decodedCount} HTML-entity-encoded picklist option field(s) from Connect API response`);
+  }
+}
+
 export async function retrieveServiceProcessDetails(
   serviceProcessId: string,
   connection: Connection,
@@ -83,6 +128,7 @@ export async function retrieveServiceProcessDetails(
     logger?.debug(`Service Process API response received: ${Object.keys(serviceProcessData).length} fields`);
     const filtered = filteredServiceProcessData(serviceProcessData);
     logger?.debug(`Filtered Service Process data: ${Object.keys(filtered).length} supported fields`);
+    decodePicklistOptionsInSections(filtered, logger);
     return filtered;
   } catch (error) {
     await publishLifecycleMetric(logger, 'spConnectApiInvoke', {
@@ -489,12 +535,7 @@ export async function generateZippedArtifacts(
   // Extract apiNames from serviceProcessData (templateData.json)
   const getFlowApiName = (flowData: unknown): string | undefined => {
     if (typeof flowData === 'string' && flowData.trim().length > 0) return flowData.trim();
-    if (
-      flowData &&
-      typeof flowData === 'object' &&
-      'apiName' in flowData &&
-      typeof (flowData).apiName === 'string'
-    ) {
+    if (flowData && typeof flowData === 'object' && 'apiName' in flowData && typeof flowData.apiName === 'string') {
       return (flowData as { apiName: string }).apiName.trim();
     }
     return undefined;
