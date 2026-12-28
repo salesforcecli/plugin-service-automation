@@ -1,3 +1,9 @@
+## [1.2.13](https://github.com/salesforcecli/plugin-service-automation/compare/1.2.12...1.2.13) (2026-12-28)
+
+### Bug Fixes
+
+- **retrieve:** decode HTML entities in picklist option strings ([2dba9c1](https://github.com/salesforcecli/plugin-service-automation/commit/2dba9c14bc4c5b24c2c62fe283efc3db98ab6852))
+
 ## [1.2.12](https://github.com/salesforcecli/plugin-service-automation/compare/1.2.11...1.2.12) (2026-12-23)
 
 ### Bug Fixes
